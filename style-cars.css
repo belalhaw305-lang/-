@@ -1,0 +1,203 @@
+/* ===== Body ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #001a33, #000814);
+  color: #e6f2ff;
+  overflow-x: hidden;
+  perspective: 1000px; /* Parallax effect for inner elements */
+}
+
+/* ===== Floating Neon Glows ===== */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(250px);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: moveGlow 25s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+body::before {
+  background: radial-gradient(circle, #4da6ff, #66b2ff);
+  top: -200px;
+  left: -200px;
+}
+
+body::after {
+  background: radial-gradient(circle, #ff4da6, #ff66b2);
+  bottom: -200px;
+  right: -200px;
+}
+
+@keyframes moveGlow {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(120px,60px); }
+  50% { transform: translate(-60px,120px); }
+  75% { transform: translate(60px,-80px); }
+  100% { transform: translate(0,0); }
+}
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: #66b2ff;
+  text-shadow:
+    0 0 15px #66b2ff,
+    0 0 30px #4da6ff,
+    0 0 45px #66b2ff,
+    0 0 60px #4da6ff;
+  animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 15px #66b2ff, 0 0 30px #4da6ff; }
+  to { text-shadow: 0 0 30px #ff66b2, 0 0 60px #ff4da6; }
+}
+
+/* ===== Navbar ===== */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 15px;
+  background: rgba(0,20,40,0.6);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav a {
+  color: #66b2ff;
+  text-decoration: none;
+  font-size: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #ff66b2;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff66b2;
+}
+
+/* ===== Section ===== */
+section {
+  max-width: 1000px;
+  margin: 80px auto;
+  padding: 0 20px;
+  perspective: 800px;
+}
+
+/* ===== Glass Cards / Neon Effects ===== */
+.card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(45deg, #4da6ff, #ff66b2, #66ffcc, #ff66b2, #4da6ff);
+  mask: linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: neonBorder 3s linear infinite;
+}
+
+@keyframes neonBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #66b2ff, 0 0 35px #ff66b2;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.07) rotate(-1deg);
+  box-shadow: 0 0 35px #ff4da6, 0 0 50px #66ffcc;
+}
+
+.card:hover {
+  transform: translateY(-15px) scale(1.05) rotate(0.5deg);
+  box-shadow: 0 0 45px #66ffcc, 0 0 70px #ff66b2;
+}
+
+/* ===== Neon Headers ===== */
+h1, h2, h3 {
+  color: #66b2ff;
+  text-shadow:
+    0 0 5px #66b2ff,
+    0 0 10px #4da6ff,
+    0 0 20px #4da6ff,
+    0 0 40px #66b2ff;
+  transition: all 0.3s ease;
+}
+
+h1:hover, h2:hover, h3:hover {
+  text-shadow:
+    0 0 10px #ff66b2,
+    0 0 20px #ff4da6,
+    0 0 30px #ff66b2,
+    0 0 50px #ff4da6;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 25px 0;
+  color: #99ccff;
+  background: rgba(0,20,40,0.6);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== Scroll Animation ===== */
+section, .card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

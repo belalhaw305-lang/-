@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>معرض السيارات</title>
+  <link rel="stylesheet" href="style-cars.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: #003366;
+      color: #fff;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #0055aa;
+      padding: 10px 0;
+      gap: 15px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+    }
+    nav a:hover {
+      background: #003366;
+      border-radius: 5px;
+    }
+    section {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #003366;
+    }
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 150px;
+      object-fit: cover;
+    }
+    .card h3 {
+      margin: 15px 0 5px;
+      color: #0055aa;
+    }
+    .card p {
+      margin: 5px 0;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #003366;
+      color: #fff;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🚗 معرض السيارات</h1>
+</header>
+
+<!-- Navbar -->
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Cars</a>      
+  <a href="../projects.html">Projects</a>
+  <a href="../services.html">Services</a>
+  <a href="../portfolio.html">Portfolio</a>
+  <a href="../contact.html">Contact</a>
+</nav>
+
+<section>
+  <h2>سياراتنا المميزة</h2>
+  <div class="services">
+
+    <!-- BMW -->
+    <div class="card">
+      <img src="bmw.jpg" alt="BMW X5">
+      <h3>BMW X5</h3>
+      <p>موديل 2023</p>
+      <p>السعر: 60,000$</p>
+    </div>
+
+    <!-- Mercedes -->
+    <div class="card">
+      <img src="mercedes.jpg" alt="مرسيدس C-Class">
+      <h3>مرسيدس C-Class</h3>
+      <p>موديل 2022</p>
+      <p>السعر: 55,000$</p>
+    </div>
+
+    <!-- Tesla -->
+    <div class="card">
+      <img src="tesla.jpg" alt="Tesla Model 3">
+      <h3>Tesla Model 3</h3>
+      <p>موديل 2023</p>
+      <p>السعر: 45,000$</p>
+    </div>
+
+    <!-- Audi -->
+    <div class="card">
+      <img src="aodi.jpg"" alt="Audi A6">
+      <h3>Audi A6</h3>
+      <p>موديل 2022</p>
+      <p>السعر: 50,000$</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Belal Hawamdeh
+</footer>
+
+</body>
+</html>
